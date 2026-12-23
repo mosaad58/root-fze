@@ -14,7 +14,7 @@ app.get("/api/inquiry-status",(_req,res)=>{
  const configured=Boolean(process.env.GRAPH_TENANT_ID&&process.env.GRAPH_CLIENT_ID&&process.env.GRAPH_CLIENT_SECRET);
  res.json({status:preview?"preview":configured?"configured":"unavailable"});
 });
-const services:Record<string,string>={procurement:"Procurement & Sourcing","contracts-agencies":"Contracts & Agencies",hardware:"Hardware Trading",computers:"Computers & Components",networking:"Networking",surveillance:"Security & CCTV",software:"Software & Licensing"};
+const services:Record<string,string>={procurement:"Trading & Sourcing","contracts-agencies":"Commercial Relationships",hardware:"Hardware Trading",computers:"Computers & Components",networking:"Networking",surveillance:"Security & CCTV",software:"Software & Licensing"};
 const schema=z.object({name:z.string().trim().min(1).max(100),email:z.string().trim().email().max(254),company:z.string().trim().max(150).optional().default(""),country:z.string().trim().max(100).optional().default(""),service:z.string().max(40).refine(v=>v===""||Object.hasOwn(services,v)),subject:z.string().trim().min(1).max(160).refine(v=>!/[\r\n]/.test(v)),message:z.string().trim().min(10).max(4000),website:z.string().max(200).optional().default("")});
 const attempts=new Map<string,{count:number;until:number}>();
 const WINDOW=10*60*1000;

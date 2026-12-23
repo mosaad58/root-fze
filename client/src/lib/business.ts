@@ -1,6 +1,7 @@
 export const company = {
   "name": "ROOT FZE",
   "domain": "rootae.com",
+  "email": "info@rootae.com",
   "address": "WS13-A12, JAFZA",
   "city": "Dubai, UAE",
   "logo": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029740326/koQzytSWEcpAzy7vv2ioog/ROOT_Logo_Print_bee052ea.jpg"
@@ -26,10 +27,10 @@ export const brandLogos: Record<string,string> = {
 export const pages: Sector[] = [
   {
     "slug": "procurement",
-    "nav": "Procurement & Sourcing",
-    "title": "Global Procurement & Sourcing",
-    "subtitle": "Better purchasing decisions, from brief to commercial agreement.",
-    "description": "ROOT FZE helps resellers, distributors and corporate purchasing teams source the right products at commercially suitable terms. We research markets and suppliers, compare alternatives and coordinate purchasing on your behalf within an agreed scope.",
+    "nav": "Trading & Sourcing",
+    "title": "International Trading & Sourcing",
+    "subtitle": "International product supply, from requirements to commercial agreement.",
+    "description": "ROOT FZE trades and supplies products to resellers, distributors and businesses. We source products through our supplier network, evaluate commercial options and provide quotations based on specifications, availability and agreed supply terms.",
     "image": "/images/contracts.jpg",
     "brands": [
       "Dell",
@@ -41,28 +42,28 @@ export const pages: Sector[] = [
     ],
     "offerings": [
       [
-        "Third-party purchasing",
-        "An outsourced buying desk for product research, supplier communication, quote collection and purchase coordination based on your approved requirements."
+        "International product trading",
+        "Supply products for business customers, including product research, sourcing and quotations based on their requirements."
       ],
       [
-        "Supplier discovery",
-        "Identify manufacturers, distributors and wholesalers suited to the target product, market, purchasing volume and quality requirements."
+        "Supplier sourcing",
+        "Identify suitable manufacturers, distributors and wholesalers for products in our trading portfolio."
       ],
       [
-        "Quotation benchmarking",
-        "Compare offers on equivalent specifications, availability, warranty, minimum order quantity, currency, validity and payment conditions."
+        "Product quotations",
+        "Prepare commercial offers based on specifications, availability, warranty, order quantity and lead times."
       ],
       [
-        "Commercial negotiations",
-        "Support discussions about pricing structures, volume breaks, credit terms, lead times, recurring purchasing and after-sales obligations."
+        "Commercial terms",
+        "Discuss pricing, quantities, lead times and after-sales terms for product supply."
       ],
       [
-        "Supplier assessment",
-        "Review available company credentials, product documentation, references and commercial conditions before you approve a supplier."
+        "Product documentation",
+        "Review available product specifications, documentation and commercial conditions for the proposed supply."
       ],
       [
-        "Tender and recurring orders",
-        "Organize multi-item RFQs, compare alternatives, consolidate decision information and plan repeat purchasing arrangements."
+        "Recurring orders",
+        "Discuss multi-item requirements, alternative products and recurring supply arrangements."
       ]
     ],
     "process": [
@@ -71,19 +72,19 @@ export const pages: Sector[] = [
         "Share item numbers, quantities, acceptable alternatives, target market and budget."
       ],
       [
-        "Research and compare",
-        "Evaluate viable sources and prepare a comparable commercial shortlist."
+        "Source products",
+        "Evaluate available products and suitable supply channels."
       ],
       [
         "Agree commercial terms",
-        "Review offers, risks and responsibilities together before approval."
+        "Review our product offer and agree the scope and supply conditions."
       ],
       [
-        "Coordinate purchasing",
-        "Support order confirmation, supplier follow-up and agreed documentation."
+        "Confirm the order",
+        "Confirm agreed products, quantities and commercial documentation."
       ]
     ],
-    "ideal": "Purchasing departments, wholesale distributors, technology resellers and businesses seeking a dedicated sourcing capability.",
+    "ideal": "Wholesale distributors, technology resellers and businesses seeking an international trading and supply partner.",
     "related": [
       "contracts-agencies",
       "hardware",
@@ -92,10 +93,10 @@ export const pages: Sector[] = [
   },
   {
     "slug": "contracts-agencies",
-    "nav": "Contracts & Agencies",
-    "title": "Commercial Contracts & Agencies",
-    "subtitle": "Build structured commercial relationships and access new markets.",
-    "description": "We assist businesses in identifying, evaluating and coordinating commercial opportunities, from manufacturer and distributor discussions to purchasing agreements, commercial representation and cross-border business development. Our role is commercial support, with final agreements subject to client approval and appropriate independent legal review.",
+    "nav": "Commercial Relationships",
+    "title": "Commercial Relationships & Distribution",
+    "subtitle": "Develop trading relationships and access new markets.",
+    "description": "ROOT FZE works with manufacturers, distributors and business customers to explore product supply, distribution arrangements and cross-border trading opportunities. Commercial relationships are subject to mutually agreed terms and appropriate review.",
     "image": "/images/contracts.jpg",
     "brands": [
       "Dell",
@@ -107,49 +108,49 @@ export const pages: Sector[] = [
     ],
     "offerings": [
       [
-        "Commercial contract assistance",
-        "Help organize requirements, responsibilities, payment conditions, product scope and other commercial points for negotiation."
+        "Trading agreements",
+        "Discuss product scope, order quantities, responsibilities and commercial terms for supply arrangements."
       ],
       [
-        "Agency opportunities",
-        "Research suitable brands and prospective commercial agents, assess market fit, and facilitate introductions."
+        "Commercial opportunities",
+        "Explore brands, markets and potential trading relationships."
       ],
       [
         "Distribution arrangements",
-        "Explore territory, channels, product portfolios, volume commitments, pricing policies and distribution opportunities."
+        "Explore territory, channels, product portfolios, volume requirements and distribution opportunities."
       ],
       [
-        "Manufacturer representation",
-        "Coordinate discussions between manufacturers and potential buyers, resellers and local commercial representatives."
+        "Manufacturer relationships",
+        "Develop commercial relationships with manufacturers, suppliers and distributors."
       ],
       [
-        "Market entry research",
-        "Assess prospective customers, distribution channels, competitors and commercial barriers for specific markets."
+        "Market research",
+        "Assess distribution channels, product demand and relevant commercial conditions."
       ],
       [
         "Renewals and commercial reviews",
-        "Support performance discussions, updated commercial terms and renewal planning based on the agreed relationship."
+        "Discuss updated terms and renewal options for existing trading relationships."
       ]
     ],
     "process": [
       [
         "Define the opportunity",
-        "Clarify products, market, territory and the desired commercial relationship."
+        "Clarify products, market, territory and potential trading relationship."
       ],
       [
         "Identify counterparties",
-        "Research relevant companies and prepare a suitable shortlist."
+        "Explore relevant suppliers and trading partners."
       ],
       [
-        "Facilitate discussions",
-        "Coordinate introductions, requirements, proposals and negotiation points."
+        "Discuss commercial terms",
+        "Discuss product availability, requirements and commercial proposals."
       ],
       [
-        "Support agreement review",
-        "Organize commercial terms for approval and appropriate professional review."
+        "Agree the arrangement",
+        "Confirm the mutually agreed terms for the commercial relationship."
       ]
     ],
-    "ideal": "Manufacturers seeking regional opportunities, distributors expanding their portfolio, and companies negotiating new supply or representation arrangements.",
+    "ideal": "Manufacturers, distributors, resellers and businesses seeking product supply and commercial trading relationships.",
     "related": [
       "procurement",
       "hardware",
@@ -161,7 +162,7 @@ export const pages: Sector[] = [
     "nav": "Hardware Trading",
     "title": "Technology Hardware Trading",
     "subtitle": "Computing, networking and security equipment for business.",
-    "description": "A B2B trading and procurement offering covering enterprise and consumer IT hardware, computer components, network infrastructure and commercial security equipment. We help buyers define the correct configurations and source suitable products based on quantity, compatibility, availability and commercial terms.",
+    "description": "A B2B technology trading offering covering enterprise and consumer IT hardware, computer components, network infrastructure and commercial security equipment. We supply suitable products based on quantity, configuration, compatibility, availability and commercial terms.",
     "image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029740326/koQzytSWEcpAzy7vv2ioog/products_electronics-YGPWvywPjC3sNEzgBcpdsv.webp",
     "brands": [
       "Dell",
@@ -197,8 +198,8 @@ export const pages: Sector[] = [
         "IP cameras, recording devices, access-control equipment and related accessories for legitimate site protection."
       ],
       [
-        "Wholesale procurement",
-        "Quotation comparison, alternative models, batch sourcing and recurring business purchasing."
+        "Wholesale supply",
+        "Product quotations, alternative models, batch supply and recurring business orders."
       ]
     ],
     "process": [
@@ -215,8 +216,8 @@ export const pages: Sector[] = [
         "Confirm equivalent specifications and commercial terms before approval."
       ],
       [
-        "Confirm the purchase",
-        "Coordinate accepted offers and supplier communication."
+        "Confirm the order",
+        "Confirm the agreed product supply and commercial terms."
       ]
     ],
     "ideal": "IT resellers, system integrators, distributors, corporate IT departments and project procurement teams.",
@@ -280,8 +281,8 @@ export const pages: Sector[] = [
         "Assess pricing, warranty, lead times and available quantities."
       ],
       [
-        "Approve and purchase",
-        "Confirm selected items and agreed supplier conditions."
+        "Confirm the order",
+        "Confirm selected items and agreed supply conditions."
       ]
     ],
     "ideal": "Computer wholesalers, retail chains, system builders, enterprise IT teams and education or office purchasing departments.",
@@ -346,8 +347,8 @@ export const pages: Sector[] = [
         "Evaluate model availability, support, licensing and warranty terms."
       ],
       [
-        "Coordinate procurement",
-        "Confirm approved bill of materials and agreed purchasing arrangements."
+        "Confirm supply",
+        "Confirm agreed equipment, quantities and product supply terms."
       ]
     ],
     "ideal": "System integrators, network equipment resellers, corporate IT and infrastructure purchasing teams.",
@@ -363,7 +364,7 @@ export const pages: Sector[] = [
     "nav": "Security & CCTV",
     "title": "Security & CCTV Systems",
     "subtitle": "Commercial monitoring and access-control technology.",
-    "description": "ROOT FZE supports B2B procurement of professional security equipment for authorized commercial environments, including offices, warehouses, retail locations and business facilities. We help identify suitable system components according to technical specifications and applicable privacy requirements.",
+    "description": "ROOT FZE trades and supplies professional security equipment for authorized commercial environments, including offices, warehouses, retail locations and business facilities. We help identify suitable system components according to technical specifications and applicable privacy requirements.",
     "image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663029740326/koQzytSWEcpAzy7vv2ioog/products_cameras-SacuScsFWwoCTc5vGRchYP.webp",
     "brands": [
       "Hikvision",
@@ -411,8 +412,8 @@ export const pages: Sector[] = [
         "Review specifications, support, pricing and availability."
       ],
       [
-        "Approve equipment list",
-        "Coordinate agreed components and purchasing terms."
+        "Confirm equipment order",
+        "Confirm agreed components and product supply terms."
       ]
     ],
     "ideal": "Security integrators, commercial property operators, wholesale dealers and business facilities with authorized monitoring requirements.",
@@ -477,8 +478,8 @@ export const pages: Sector[] = [
         "Compare costs, renewal conditions, support and license scope."
       ],
       [
-        "Coordinate purchase",
-        "Proceed with approved offers and required account or license documentation."
+        "Confirm the order",
+        "Confirm the agreed software products, licensing terms and required documentation."
       ]
     ],
     "ideal": "Corporate IT teams, software resellers, design firms, engineering organizations and enterprise purchasing departments.",

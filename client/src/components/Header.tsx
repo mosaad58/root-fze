@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { company } from "@/lib/business";
-const nav = [["Home","/"],["About","/about"],["Services","/services"],["Procurement","/procurement"],["Contracts & Agencies","/contracts-agencies"],["Hardware","/hardware"],["Software","/software"]];
+const nav = [["Home","/"],["About","/about"],["Services","/services"],["Trading & Sourcing","/procurement"],["Commercial Relationships","/contracts-agencies"],["Hardware","/hardware"],["Software","/software"]];
 export default function Header() {
  const [open,setOpen]=useState(false);
  const path=window.location.pathname;
