@@ -2,14 +2,14 @@ import { Link } from "wouter";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
-const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310419663029740326/koQzytSWEcpAzy7vv2ioog/ROOT_Logo_Print_bee052ea.jpg";
+import { company } from "@/lib/business";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
     { label: "Home", href: "/" },
-    { label: "Services", href: "/services" },
+    { label: "Commercial Services", href: "/services" },
     { label: "Contact", href: "/contact" },
   ];
 
@@ -21,7 +21,7 @@ export default function Header() {
           <Link href="/">
             <div className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
               <img
-                src={LOGO_URL}
+                src={company.logo}
                 alt="ROOT FZE"
                 className="h-12 w-auto object-contain"
               />
@@ -42,7 +42,7 @@ export default function Header() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 hover:bg-muted rounded-lg transition-colors"
+            aria-label={isOpen ? "Close navigation" : "Open navigation"} aria-expanded={isOpen} className="md:hidden p-2 hover:bg-muted rounded-lg transition-colors"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>

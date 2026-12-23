@@ -1,358 +1,99 @@
 import { Link } from "wouter";
-import { ArrowRight, Globe, Zap, Shield, Package, Truck, Ship, Plane, Globe2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowRight, ShoppingBag, ClipboardList, Search, Handshake, CheckCircle2 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { ClocksSection } from "@/components/LiveClock";
+import { categories, services } from "@/lib/business";
 
-const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310419663029740326/koQzytSWEcpAzy7vv2ioog/ROOT_Logo_Print_1898a936.jpg";
-const HERO_IMAGE = "https://d2xsxph8kpxj0f.cloudfront.net/310419663029740326/koQzytSWEcpAzy7vv2ioog/hero_global_trade_218a8598.jpg";
-const PRODUCTS_ELECTRONICS = "https://d2xsxph8kpxj0f.cloudfront.net/310419663029740326/koQzytSWEcpAzy7vv2ioog/products_electronics_aada2a08.jpg";
-const PRODUCTS_CAMERAS = "https://d2xsxph8kpxj0f.cloudfront.net/310419663029740326/koQzytSWEcpAzy7vv2ioog/products_cameras_fbf72114.jpg";
-const PRODUCTS_NETWORKING = "https://d2xsxph8kpxj0f.cloudfront.net/310419663029740326/koQzytSWEcpAzy7vv2ioog/products_networking_4d2a08c4.jpg";
-
-// Shipping images
-const SHIPPING_SEA = "https://d2xsxph8kpxj0f.cloudfront.net/310419663029740326/koQzytSWEcpAzy7vv2ioog/shipping_sea_freight_050281ef.png";
-const SHIPPING_AIR = "https://d2xsxph8kpxj0f.cloudfront.net/310419663029740326/koQzytSWEcpAzy7vv2ioog/shipping_air_cargo_12046373.png";
-const SHIPPING_LAND = "https://d2xsxph8kpxj0f.cloudfront.net/310419663029740326/koQzytSWEcpAzy7vv2ioog/shipping_land_logistics_ed2e5d5a.png";
-const SHIPPING_GLOBAL = "https://d2xsxph8kpxj0f.cloudfront.net/310419663029740326/koQzytSWEcpAzy7vv2ioog/shipping_global_network_b1434533.png";
-
-
-
-const services = [
-  {
-    id: "electronics",
-    title: "Electronics & Devices",
-    description: "Premium computers, laptops, and peripherals from world-leading manufacturers",
-    icon: Package,
-    image: PRODUCTS_ELECTRONICS,
-    href: "/services#electronics",
-  },
-  {
-    id: "security",
-    title: "Security Systems",
-    description: "Advanced surveillance and security solutions for enterprises",
-    icon: Shield,
-    image: PRODUCTS_CAMERAS,
-    href: "/services#security",
-  },
-  {
-    id: "networking",
-    title: "Networking Solutions",
-    description: "Enterprise-grade networking and infrastructure equipment",
-    icon: Zap,
-    image: PRODUCTS_NETWORKING,
-    href: "/services#networking",
-  },
-  {
-    id: "distribution",
-    title: "Global Distribution",
-    description: "Seamless logistics and supply chain management worldwide",
-    icon: Globe,
-    image: HERO_IMAGE,
-    href: "/services#distribution",
-  },
-];
+const serviceIcons = [ShoppingBag, ClipboardList, Search, Handshake];
 
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
-
       <main className="flex-1">
-        {/* Hero Section - Full Width with Logo */}
-        <section className="relative h-screen flex items-center justify-center overflow-hidden">
-          <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage: `url('${HERO_IMAGE}')`,
-              backgroundAttachment: "fixed",
-            }}
-          >
-            <div className="absolute inset-0 bg-black/50" />
-          </div>
-
-          <div className="relative z-10 container mx-auto px-4 text-center">
-            <div className="mb-8 flex justify-center">
-              <img
-                src={LOGO_URL}
-                alt="ROOT FZE"
-                className="h-48 w-auto object-contain drop-shadow-2xl"
-              />
-            </div>
-            <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 drop-shadow-lg">
-              Global Technology & Trade
-            </h1>
-            <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto drop-shadow-md">
-              Leading distributor of premium technology solutions, connecting world-class manufacturers with enterprises worldwide
-            </p>
-            <Link href="/contact">
-              <Button className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2 text-lg px-8 py-6">
-                Explore Our Solutions
-                <ArrowRight size={20} />
-              </Button>
-            </Link>
-          </div>
-        </section>
-
-        {/* Company Overview */}
-        <section className="py-16 md:py-24 bg-white">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <h2 className="text-4xl font-bold text-foreground mb-6">
-                About ROOT FZE
-              </h2>
-              <p className="text-lg text-muted-foreground mb-4 leading-relaxed">
-                ROOT FZE is a UAE-based technology enterprise headquartered in the Jebel Ali Free Zone, Dubai. We specialize in the wholesale trading and global distribution of premium electronics, advanced security systems, and enterprise software solutions.
-              </p>
-              <p className="text-lg text-muted-foreground mb-4 leading-relaxed">
-                With strategic partnerships with the world's leading technology manufacturers including Dell, HP, Lenovo, Cisco, Hikvision, and Dahua, we deliver cutting-edge solutions to enterprises across multiple continents.
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Our comprehensive import/export network ensures seamless logistics, competitive pricing, and exceptional service delivery to our global clientele.
-              </p>
+        <section className="relative isolate overflow-hidden bg-secondary text-white">
+          <img src={categories[0].image} alt="" className="absolute inset-0 h-full w-full object-cover object-center" />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/40" />
+          <div className="relative container mx-auto px-4 py-24 md:py-32 lg:py-40">
+            <div className="max-w-3xl">
+              <p className="text-sm md:text-base tracking-widest uppercase font-semibold text-sky-200 mb-5">ROOT FZE · Dubai, UAE</p>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight mb-6">Global Trading.<br />Intelligent Procurement.</h1>
+              <p className="text-lg md:text-xl leading-relaxed text-white/90 max-w-2xl mb-9">Connecting businesses with the right suppliers, products and commercial opportunities. Your partner for international trading, third-party purchasing, sourcing and commercial representation.</p>
+              <div className="flex flex-wrap gap-4">
+                <Link href="/contact" className="inline-flex justify-center items-center gap-2 rounded-lg bg-primary text-white px-7 py-4 font-semibold hover:brightness-110 transition">Discuss Your Requirements <ArrowRight size={19} /></Link>
+                <Link href="/services" className="inline-flex justify-center items-center rounded-lg border border-white/70 text-white px-7 py-4 font-semibold hover:bg-white/10 transition">Explore Our Services</Link>
+              </div>
             </div>
           </div>
         </section>
-
-        {/* Live Clocks Section */}
-        <section className="py-16 md:py-24 bg-muted/30">
-          <div className="container mx-auto px-4">
-            <div className="mb-12">
-              <h2 className="text-4xl font-bold text-foreground mb-2">
-                Operating Across Global Markets
-              </h2>
-              <p className="text-lg text-muted-foreground">
-                Real-time operations in key markets worldwide
-              </p>
+        <section className="py-16 md:py-20 bg-white">
+          <div className="container mx-auto px-4 grid gap-8 md:grid-cols-[1fr_1.6fr] md:items-start">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground">A commercial partner for your business</h2>
+            <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
+              <p>Based in the Jebel Ali Free Zone, Dubai, ROOT FZE provides international trading and commercial purchasing services for businesses seeking competitive products and reliable sourcing opportunities.</p>
+              <p>Whether you need a specific product, an alternative supplier, a better commercial offer or a partner to develop a new market, we help you evaluate options and move forward on clear commercial terms.</p>
             </div>
-            <ClocksSection />
           </div>
         </section>
-
-        {/* Services Showcase */}
-        <section className="py-16 md:py-24 bg-white">
+        <section className="py-16 md:py-20 bg-muted/30" id="services">
           <div className="container mx-auto px-4">
-            <div className="mb-16">
-              <h2 className="text-4xl font-bold text-foreground mb-4">
-                Our Core Services
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl">
-                Comprehensive technology solutions tailored to enterprise needs
-              </p>
+            <div className="mb-10 max-w-3xl">
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">Our Commercial Services</h2>
+              <p className="text-lg text-muted-foreground">From identifying opportunities to arranging purchases and developing business relationships.</p>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {services.map((service) => {
-                const IconComponent = service.icon;
-                return (
-                  <Link key={service.id} href={service.href}>
-                    <div className="group block h-full">
-                      <div className="bg-white rounded-xl overflow-hidden border border-border shadow-md hover:shadow-xl transition-all h-full flex flex-col">
-                        {/* Image */}
-                        <div className="relative h-64 overflow-hidden bg-muted">
-                          <img
-                            src={service.image}
-                            alt={service.title}
-                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                        </div>
-
-                        {/* Content */}
-                        <div className="p-6 flex-1 flex flex-col">
-                          <div className="flex items-start gap-3 mb-3">
-                            <IconComponent className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
-                            <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
-                              {service.title}
-                            </h3>
-                          </div>
-                          <p className="text-muted-foreground mb-4 flex-1">
-                            {service.description}
-                          </p>
-                          <div className="flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all">
-                            Learn More
-                            <ArrowRight size={18} />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                );
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {services.map((service, i) => {
+                const Icon = serviceIcons[i];
+                return <a key={service.id} href={"/services#" + service.id} className="group bg-white rounded-xl p-7 md:p-8 border border-border shadow-sm hover:shadow-lg hover:border-primary/40 transition-all flex flex-col">
+                  <div className="inline-flex self-start p-3 bg-primary/10 rounded-lg text-primary mb-5"><Icon size={29} /></div>
+                  <h3 className="text-2xl font-bold text-foreground mb-3">{service.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed flex-1 mb-6">{service.description}</p>
+                  <div className="flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all">Learn More <ArrowRight size={18} /></div>
+                </a>;
               })}
             </div>
           </div>
         </section>
-
-
-
-        {/* Global Shipping & Logistics */}
-        <section className="py-16 md:py-24 bg-muted/30">
+        <section className="py-16 md:py-20 bg-white">
           <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold text-foreground mb-4">
-                Global Shipping & Logistics
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                We deliver technology solutions to every corner of the world with multiple shipping options and comprehensive logistics support
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-              {/* Sea Freight */}
-              <div className="bg-white rounded-xl overflow-hidden border border-border shadow-md hover:shadow-lg transition-all">
-                <div className="relative h-64 overflow-hidden bg-muted">
-                  <img
-                    src={SHIPPING_SEA}
-                    alt="Sea Freight"
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">Technology & Product Focus</h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mb-10">Our core product categories include a wide range of international technology brands and solutions, based on customer requirements and supplier availability.</p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {categories.map(category => <article key={category.title} className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+                <img src={category.image} alt={category.title} loading="lazy" className="h-56 w-full object-cover bg-muted" />
                 <div className="p-6">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Ship className="w-6 h-6 text-primary" />
-                    <h3 className="text-2xl font-bold text-foreground">Sea Freight</h3>
-                  </div>
-                  <p className="text-muted-foreground">
-                    Cost-effective maritime shipping for large volume orders. We handle FCL (Full Container Load) and LCL (Less than Container Load) shipments to major ports worldwide.
-                  </p>
+                  <h3 className="text-xl font-bold text-foreground mb-2">{category.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{category.description}</p>
                 </div>
-              </div>
-
-              {/* Air Cargo */}
-              <div className="bg-white rounded-xl overflow-hidden border border-border shadow-md hover:shadow-lg transition-all">
-                <div className="relative h-64 overflow-hidden bg-muted">
-                  <img
-                    src={SHIPPING_AIR}
-                    alt="Air Cargo"
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Plane className="w-6 h-6 text-primary" />
-                    <h3 className="text-2xl font-bold text-foreground">Air Cargo</h3>
-                  </div>
-                  <p className="text-muted-foreground">
-                    Express international delivery for urgent shipments. Fast transit times with real-time tracking to ensure your technology reaches you on schedule.
-                  </p>
-                </div>
-              </div>
-
-              {/* Land Logistics */}
-              <div className="bg-white rounded-xl overflow-hidden border border-border shadow-md hover:shadow-lg transition-all">
-                <div className="relative h-64 overflow-hidden bg-muted">
-                  <img
-                    src={SHIPPING_LAND}
-                    alt="Land Logistics"
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Truck className="w-6 h-6 text-primary" />
-                    <h3 className="text-2xl font-bold text-foreground">Land Logistics</h3>
-                  </div>
-                  <p className="text-muted-foreground">
-                    Regional ground transportation with modern fleet and warehousing facilities. Efficient distribution across Middle East, Asia, and Europe.
-                  </p>
-                </div>
-              </div>
-
-              {/* Global Network */}
-              <div className="bg-white rounded-xl overflow-hidden border border-border shadow-md hover:shadow-lg transition-all">
-                <div className="relative h-64 overflow-hidden bg-muted">
-                  <img
-                    src={SHIPPING_GLOBAL}
-                    alt="Global Network"
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Globe2 className="w-6 h-6 text-primary" />
-                    <h3 className="text-2xl font-bold text-foreground">Global Network</h3>
-                  </div>
-                  <p className="text-muted-foreground">
-                    Integrated supply chain management across 150+ countries. Strategic partnerships with logistics providers ensure seamless end-to-end delivery.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Shipping Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
-              {[
-                { label: "Countries Served", value: "150+" },
-                { label: "Annual Shipments", value: "10,000+" },
-                { label: "On-Time Delivery", value: "99.5%" },
-                { label: "Warehouses", value: "25+" },
-              ].map((stat, i) => (
-                <div key={i} className="bg-white rounded-lg p-6 border border-border text-center">
-                  <p className="text-3xl font-bold text-primary mb-2">{stat.value}</p>
-                  <p className="text-muted-foreground text-sm">{stat.label}</p>
-                </div>
-              ))}
+              </article>)}
             </div>
           </div>
         </section>
-
-        {/* Why Choose Us */}
-        <section className="py-16 md:py-24 bg-white">
+        <section className="py-16 md:py-20 bg-muted/30">
           <div className="container mx-auto px-4">
-            <h2 className="text-4xl font-bold text-foreground mb-12 text-center">
-              Why Choose ROOT FZE
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10">How We Work</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {[
-                {
-                  title: "Global Reach",
-                  description: "Serving enterprises across multiple continents with reliable logistics and supply chain management",
-                },
-                {
-                  title: "Premium Partners",
-                  description: "Exclusive partnerships with world-leading manufacturers ensuring authentic, quality products",
-                },
-                {
-                  title: "Expert Support",
-                  description: "Dedicated team providing technical expertise, consultation, and comprehensive after-sales support",
-                },
-              ].map((item, i) => (
-                <div key={i} className="bg-muted/50 rounded-lg p-8 border border-border">
-                  <h3 className="text-xl font-bold text-foreground mb-3">
-                    {item.title}
-                  </h3>
-                  <p className="text-muted-foreground">{item.description}</p>
-                </div>
-              ))}
+                ["Understand Your Requirements", "Define products, specifications, quantities and purchasing objectives."],
+                ["Research & Compare", "Identify suppliers and compare availability, pricing and commercial terms."],
+                ["Recommend Options", "Present viable opportunities and negotiate the agreed commercial conditions."],
+                ["Coordinate the Purchase", "Proceed on approved terms and keep you informed throughout the commercial process."],
+              ].map(([title, description]) => <div key={title} className="rounded-xl border border-border p-6 bg-white">
+                <CheckCircle2 className="text-primary mb-4" size={26}/>
+                <h3 className="text-lg font-bold mb-2">{title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
+              </div>)}
             </div>
           </div>
         </section>
-
-        {/* CTA Section */}
-        <section className="py-16 md:py-24 bg-secondary text-secondary-foreground">
+        <section className="py-16 md:py-20 bg-secondary text-white">
           <div className="container mx-auto px-4 text-center">
-            <h2 className="text-4xl font-bold mb-6">
-              Ready to Partner with ROOT FZE?
-            </h2>
-            <p className="text-lg mb-8 max-w-2xl mx-auto opacity-90">
-              Contact our team to discuss your technology and distribution requirements. We're committed to delivering excellence.
-            </p>
-            <Link href="/contact">
-              <Button className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2 text-lg px-8 py-6">
-                Get in Touch
-                <ArrowRight size={20} />
-              </Button>
-            </Link>
+            <h2 className="text-3xl md:text-4xl font-bold mb-5">Looking for a Better Commercial Opportunity?</h2>
+            <p className="text-lg text-white/90 max-w-2xl mx-auto mb-8">Tell us what you want to buy, source or represent. Let's explore the right solution for your business.</p>
+            <Link href="/contact" className="inline-flex items-center gap-2 bg-primary hover:brightness-110 text-white font-semibold px-8 py-4 rounded-lg transition">Get in Touch <ArrowRight size={20}/></Link>
           </div>
         </section>
       </main>
-
       <Footer />
     </div>
   );
