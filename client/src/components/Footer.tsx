@@ -1,22 +1,8 @@
-import { Phone, Mail, MapPin } from "lucide-react";
-import { company } from "@/lib/business";
-import { Link } from "wouter";
-
-export default function Footer() {
-  return (
-    <footer className="bg-secondary text-white py-12">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-          <div><h3 className="font-bold text-xl mb-2">ROOT FZE</h3><p className="text-white/90 leading-relaxed">International Trading & Commercial Services</p></div>
-          <div className="flex items-start gap-3"><Phone className="w-6 h-6 mt-1 shrink-0 text-sky-200"/><div><h3 className="font-semibold mb-1">Phone</h3><a href={"tel:"+company.phone} className="text-white hover:underline">{company.phoneDisplay}</a></div></div>
-          <div className="flex items-start gap-3"><Mail className="w-6 h-6 mt-1 shrink-0 text-sky-200"/><div><h3 className="font-semibold mb-1">Email</h3><a href={"mailto:"+company.email} className="text-white hover:underline">{company.email}</a></div></div>
-          <div className="flex items-start gap-3"><MapPin className="w-6 h-6 mt-1 shrink-0 text-sky-200"/><div><h3 className="font-semibold mb-1">Address</h3><p>{company.address}</p><p>{company.city}</p></div></div>
-        </div>
-        <div className="border-t border-white/25 pt-7 flex flex-col sm:flex-row gap-3 justify-between items-center text-sm text-white">
-          <p>© ROOT FZE. All rights reserved.</p>
-          <nav className="flex flex-wrap gap-5"><Link href="/" className="hover:underline">Home</Link><Link href="/services" className="hover:underline">Services</Link><Link href="/contact" className="hover:underline">Contact</Link></nav>
-        </div>
-      </div>
-    </footer>
-  );
-}
+import {company,pages} from "@/lib/business";
+import {ArrowUpRight} from "lucide-react";
+export default function Footer(){return <footer className="bg-slate-950 text-white"><div className="container mx-auto px-5 pt-14 pb-7"><div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 pb-10">
+<div><h2 className="font-bold text-2xl text-white mb-4">ROOT FZE</h2><p className="text-slate-200 leading-relaxed">International trading, procurement and commercial services.</p><p className="mt-4 text-slate-300">{company.address}<br/>{company.city}</p></div>
+<div><h3 className="text-white font-bold mb-4">Company</h3><div className="grid gap-3 text-slate-200 text-sm">{[["About ROOT","/about"],["Services","/services"],["Business Inquiry","/contact"]].map(([label,href])=><a className="hover:text-sky-300" key={href} href={href}>{label}</a>)}</div></div>
+<div><h3 className="text-white font-bold mb-4">Commercial Services</h3><div className="grid gap-3 text-slate-200 text-sm">{pages.filter(p=>["procurement","contracts-agencies","hardware","software"].includes(p.slug)).map(p=><a className="hover:text-sky-300" key={p.slug} href={"/"+p.slug}>{p.nav}</a>)}</div></div>
+<div><h3 className="text-white font-bold mb-4">Technology</h3><div className="grid gap-3 text-slate-200 text-sm">{pages.filter(p=>["computers","networking","surveillance"].includes(p.slug)).map(p=><a className="hover:text-sky-300" key={p.slug} href={"/"+p.slug}>{p.nav}</a>)}</div><a className="inline-flex items-center gap-2 mt-5 text-sky-200 font-semibold text-sm hover:underline" href="/contact">Submit your requirements <ArrowUpRight size={16}/></a></div>
+</div><div className="border-t border-slate-700 pt-6 text-sm text-slate-200 flex gap-2 justify-between flex-wrap"><p>© ROOT FZE. All rights reserved.</p><p>Dubai, United Arab Emirates</p></div></div></footer>}

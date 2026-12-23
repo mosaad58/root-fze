@@ -1,69 +1,17 @@
-import { Link } from "wouter";
-import { Menu, X } from "lucide-react";
 import { useState } from "react";
-
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { company } from "@/lib/business";
-
+const nav = [["Home","/"],["About","/about"],["Services","/services"],["Procurement","/procurement"],["Contracts & Agencies","/contracts-agencies"],["Hardware","/hardware"],["Software","/software"]];
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const navItems = [
-    { label: "Home", href: "/" },
-    { label: "Commercial Services", href: "/services" },
-    { label: "Contact", href: "/contact" },
-  ];
-
-  return (
-    <header className="sticky top-0 z-50 bg-white border-b border-border shadow-sm">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link href="/">
-            <div className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
-              <img
-                src={company.logo}
-                alt="ROOT FZE"
-                className="h-12 w-auto object-contain"
-              />
-            </div>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navItems.map((item) => (
-              <Link key={item.href} href={item.href}>
-                <div className="text-foreground font-medium hover:text-primary transition-colors cursor-pointer">
-                  {item.label}
-                </div>
-              </Link>
-            ))}
-          </nav>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label={isOpen ? "Close navigation" : "Open navigation"} aria-expanded={isOpen} className="md:hidden p-2 hover:bg-muted rounded-lg transition-colors"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <nav className="md:hidden pb-4 flex flex-col gap-2">
-            {navItems.map((item) => (
-              <Link key={item.href} href={item.href}>
-                <div
-                  className="block px-4 py-2 text-foreground hover:bg-muted rounded-lg transition-colors cursor-pointer"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.label}
-                </div>
-              </Link>
-            ))}
-          </nav>
-        )}
-      </div>
-    </header>
-  );
+ const [open,setOpen]=useState(false);
+ const path=window.location.pathname;
+ return <header className="sticky top-0 z-50 bg-white border-b border-border shadow-sm">
+  <div className="max-w-[1440px] mx-auto px-5 lg:px-8 flex items-center justify-between gap-5 h-20">
+   <a href="/" aria-label="ROOT FZE home" className="shrink-0"><img src={company.logo} alt="ROOT FZE" className="h-[76px] w-[116px] object-contain"/></a>
+   <nav className="hidden xl:flex items-center gap-5 text-sm font-semibold">{nav.map(([label,href])=><a key={href} href={href} aria-current={path===href?"page":undefined} className={path===href?"text-primary border-b-2 border-primary py-2":"text-slate-700 hover:text-primary py-2"}>{label}</a>)}</nav>
+   <a href="/contact" className="hidden xl:inline-flex items-center gap-2 bg-primary text-white px-5 py-3 rounded-lg text-sm font-semibold hover:brightness-110">Business Inquiry <ArrowUpRight size={16}/></a>
+   <button type="button" className="xl:hidden p-3 rounded-lg hover:bg-slate-100" onClick={()=>setOpen(!open)} aria-label={open?"Close menu":"Open menu"} aria-expanded={open}>{open?<X/>:<Menu/>}</button>
+  </div>
+  {open&&<nav className="xl:hidden border-t border-border px-5 py-4 grid sm:grid-cols-2 gap-2 bg-white max-h-[75vh] overflow-y-auto">{[...nav,["Computers & Components","/computers"],["Networking","/networking"],["Security & CCTV","/surveillance"],["Business Inquiry","/contact"]].map(([label,href])=><a key={href} href={href} className="block p-3 rounded-md hover:bg-slate-100 text-slate-800 font-semibold">{label}</a>)}</nav>}
+ </header>;
 }
